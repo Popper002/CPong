@@ -11,4 +11,14 @@
 #include <unistd.h>
 
 
+
+typedef enum
+{
+    GAMEOVER, 
+    GAMESTART,
+    STOP,
+    HOME
+}GAMESTATE; 
+GAMESTATE Gamestate; 
+
 #endif

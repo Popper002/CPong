@@ -143,6 +143,23 @@ int main(void)
                 resetGame(&leftpadle, &rightpadle, &ballposition, &ballspeed);
                 Gamestate = GAMESTART;
             }
+            
+            // Controlla se il giocatore vuole tornare alla home
+            Vector2 mousePos = GetMousePosition();
+            Rectangle homeButton = {SCREEN_WIDTH / 2 - 60, SCREEN_HEIGHT / 2 + 120, 120, 50};
+            
+            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePos, homeButton))
+            {
+                resetGame(&leftpadle, &rightpadle, &ballposition, &ballspeed);
+                Gamestate = HOME;
+            }
+            
+            // Anche con il tasto H per tornare alla home
+            if (IsKeyPressed(KEY_H))
+            {
+                resetGame(&leftpadle, &rightpadle, &ballposition, &ballspeed);
+                Gamestate = HOME;
+            }
 
             BeginDrawing();
             ClearBackground(BLACK);
@@ -160,15 +177,30 @@ int main(void)
                 winnerText = "PLAYER 2 WINS!";
             
             const char* restartText = "Press R to restart";
+            const char* homeText = "Press H for Home";
             
             // Centra i testi
             int gameOverWidth = MeasureText(gameOverText, 60);
             int winnerWidth = MeasureText(winnerText, 40);
             int restartWidth = MeasureText(restartText, 20);
+            int homeInstrWidth = MeasureText(homeText, 20);
             
             DrawText(gameOverText, SCREEN_WIDTH / 2 - gameOverWidth / 2, SCREEN_HEIGHT / 2 - 60, 60, RED);
             DrawText(winnerText, SCREEN_WIDTH / 2 - winnerWidth / 2, SCREEN_HEIGHT / 2, 40, YELLOW);
             DrawText(restartText, SCREEN_WIDTH / 2 - restartWidth / 2, SCREEN_HEIGHT / 2 + 60, 20, WHITE);
+            DrawText(homeText, SCREEN_WIDTH / 2 - homeInstrWidth / 2, SCREEN_HEIGHT / 2 + 85, 20, WHITE);
+            
+            // Disegna il pulsante Home
+            Color buttonColor = CheckCollisionPointRec(mousePos, homeButton) ? DARKGRAY : GRAY;
+            DrawRectangleRec(homeButton, buttonColor);
+            DrawRectangleLinesEx(homeButton, 2, WHITE);
+            
+            const char* homeButtonText = "HOME";
+            int homeButtonWidth = MeasureText(homeButtonText, 30);
+            DrawText(homeButtonText, 
+                    homeButton.x + homeButton.width / 2 - homeButtonWidth / 2, 
+                    homeButton.y + homeButton.height / 2 - 15, 
+                    30, WHITE);
             
             EndDrawing();
 
